@@ -1,0 +1,78 @@
+# Builds the installers for Windows, macOS and Linux. A tag like v1.0.0 also makes a release with them.
+name: App
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag must be the app's version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: |
+          echo "VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" >> "$GITHUB_ENV"
+          mkdir ../out
+      - name: Libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libudev-dev libxkbcommon-dev libwayland-dev
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked
+      - name: Windows
+        if: runner.os == 'Windows'
+        run: |
+          cargo build --release --locked
+          command -v iscc || choco install innosetup --no-progress -y
+          export PATH="$PATH:/c/Program Files (x86)/Inno Setup 6"
+          MSYS2_ARG_CONV_EXCL='*' iscc "/DVersion=$VERSION" 'packaging\setup.iss'
+      - name: Linux
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked
+          tar -C target/release -czf ../out/Macropad-linux.tar.gz macropad
+          curl -fsSL https://github.com/goreleaser/nfpm/releases/download/v2.43.0/nfpm_2.43.0_Linux_x86_64.tar.gz | tar -xz -C /tmp nfpm
+          /tmp/nfpm package -f packaging/nfpm.yaml -p deb -t ../out/Macropad-linux.deb
+          /tmp/nfpm package -f packaging/nfpm.yaml -p rpm -t ../out/Macropad-linux.rpm
+      - name: macOS, for Intel and Apple chips in one
+        if: runner.os == 'macOS'
+        run: |
+          rustup target add x86_64-apple-darwin aarch64-apple-darwin
+          cargo build --release --locked --target x86_64-apple-darwin --target aarch64-apple-darwin
+          app=dmg/Macropad.app/Contents
+          mkdir -p $app/MacOS
+          lipo -create -output $app/MacOS/macropad target/{x86_64,aarch64}-apple-darwin/release/macropad
+          sed "s/VERSION/$VERSION/" packaging/Info.plist > $app/Info.plist
+          codesign --force --sign - dmg/Macropad.app
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Macropad -srcfolder dmg -format UDZO ../out/Macropad-mac.dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Macropad-${{ runner.os }}
+          path: out/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "Macropad ${GITHUB_REF_NAME#v}" --generate-notes
+        env: { GH_TOKEN: "${{ github.token }}" }
