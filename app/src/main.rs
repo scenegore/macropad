@@ -100,6 +100,9 @@ impl App {
     }
 
     fn send(&mut self) {
+        if cfg!(windows) {
+            return; // see `page`
+        }
         (self.saving, self.failed) = (true, false);
         if let Some(o) = &self.orders {
             let _ = o.send(self.keys.clone());
@@ -213,6 +216,11 @@ impl App {
                 ui.label(RichText::new(format!("Knob: {}. It can't be changed over USB.", self.keys[self.slot].label())).color(dim));
                 return;
             }
+            if cfg!(windows) {
+                let text = "Windows always sends this pad 64 bytes at once, which makes it stop until it is plugged in again. Change its keys on Linux; they work on Windows afterwards.";
+                ui.label(RichText::new(text).color(palette(ui).dim));
+                return;
+            }
             segmented(ui, "kind", &mut self.kind, &[(0, "Keys"), (1, "Media"), (2, "Mouse")]);
             ui.add_space(2.0);
             if self.kind == 0 {
@@ -234,7 +242,7 @@ impl App {
             let sure = Id::unique("sure");
             let time = ui.input(|i| i.time);
             let asked = ui.data(|d| d.get_temp::<f64>(sure)).is_some_and(|t| time - t < 4.0);
-            if ui.button(if asked { "Click again to reset" } else { "Original keys" }).clicked() {
+            if !cfg!(windows) && ui.button(if asked { "Click again to reset" } else { "Original keys" }).clicked() {
                 if asked {
                     self.keys = codes::original();
                     self.choose(self.slot);

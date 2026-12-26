@@ -30,8 +30,9 @@ Or build it, with [Rust](https://rustup.rs):
     ./target/release/macropad
     ./target/release/macropad install    # into the app menu, Linux
 
-On Linux it asks once for permission (a udev rule). Only Linux has been tried. **Do not store keys from Windows:** programs
-there always send this pad 64 bytes at once, which makes it fall silent until it is plugged in again.
+On Linux it asks once for permission (a udev rule). Only Linux has been tried. **On Windows the app only
+shows the keys:** programs there always send this pad 64 bytes at once, which makes it fall silent until it is plugged in
+again. Change the keys on Linux; they are stored in the pad and work everywhere.
 
 ## How this pad stores keys
 
