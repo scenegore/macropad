@@ -1,0 +1,1 @@
+KERNEL=="hidraw*", KERNELS=="0003:1189:8890.*", TAG+="uaccess"

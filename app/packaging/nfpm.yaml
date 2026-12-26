@@ -1,0 +1,20 @@
+# .deb and .rpm, from the folder app/: VERSION=1.0.0 nfpm package -f packaging/nfpm.yaml -p deb -t ../out
+name: ch552-macropad
+arch: amd64
+version: ${VERSION}
+maintainer: scenegore <319100032+scenegore@users.noreply.github.com>
+description: Keys of the macropad
+homepage: https://github.com/scenegore/macropad
+license: GPL-2.0-only
+contents:
+  - { src: target/release/macropad, dst: /usr/bin/ch552-macropad, file_info: { mode: 0755 } }
+  - { src: packaging/ch552-macropad.desktop, dst: /usr/share/applications/ch552-macropad.desktop }
+  - { src: assets/icon.svg, dst: /usr/share/icons/hicolor/scalable/apps/ch552-macropad.svg }
+  - { src: packaging/70-ch552-macropad.rules, dst: /usr/lib/udev/rules.d/70-ch552-macropad.rules }
+scripts:
+  postinstall: packaging/installed.sh
+overrides:
+  deb:
+    depends: [libudev1, libxkbcommon0, libgl1, libegl1]
+  rpm:
+    depends: [systemd-libs, libxkbcommon, libglvnd-glx, libglvnd-egl]

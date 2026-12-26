@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Macropad
+Comment=Keys of the macropad
+Exec=ch552-macropad
+Icon=ch552-macropad
+Terminal=false
+Categories=Settings;HardwareSettings;
+StartupWMClass=ch552-macropad

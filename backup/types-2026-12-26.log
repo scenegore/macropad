@@ -1,0 +1,385 @@
+   0.1 ready; round 0, nothing sent
+  17.5   mouse -
+  17.5   keys -
+  17.5   media -
+  18.2   keys 19 1a 1b 1c 1d 1e 1f 00
+  18.3   mouse -
+  18.3   keys -
+  18.3   media -
+  19.0   keys 21 22 23 24 25 26 27 00
+  19.2   keys -
+  19.2   mouse -
+  19.2   media -
+  19.8   keys 29 2a 2b 2c 2d 2e 2f 00
+  19.9   keys -
+  19.9   mouse -
+  19.9   media -
+  20.6   keys 05 00 52 00 00 00 00 00
+  20.6   keys -
+  20.6   mouse -
+  20.6   media -
+  21.4   keys 05 00 51 00 00 00 00 00
+  21.5   keys -
+  21.5   mouse -
+  21.5   media -
+  21.5   keys 05 00 51 00 00 00 00 00
+  21.5   keys -
+  21.5   mouse -
+  21.5   media -
+  22.1   keys 05 00 52 00 00 00 00 00
+  22.1   keys -
+  22.1   mouse -
+  22.1   media -
+  22.3   keys 05 00 52 00 00 00 00 00
+  22.3   keys -
+  22.3   mouse -
+  22.3   media -
+  22.9   media 04 00 00 00
+  23.3 round 1 
+  23.3   sent 0d 01 02 03 00 05 06 07
+  23.8   media -
+  23.8   mouse -
+  23.8   keys -
+  24.0   mouse -
+  24.0   keys -
+  24.0   media -
+  24.5   keys 19 1a 1b 1c 1d 1e 1f 00
+  24.7   mouse -
+  24.7   keys -
+  24.7   media -
+  25.3   keys 21 22 23 24 25 26 27 00
+  25.4   mouse -
+  25.4   keys -
+  25.5   media -
+  26.0   keys 29 2a 2b 2c 2d 2e 2f 00
+  26.1   keys -
+  26.1   mouse -
+  26.1   media -
+  26.7   keys 05 00 51 00 00 00 00 00
+  26.7   mouse -
+  26.7   keys -
+  26.7   media -
+  27.7   keys 05 00 52 00 00 00 00 00
+  27.7   keys -
+  27.7   mouse -
+  27.7   media -
+  28.5   media 04 00 00 00
+  28.8 round 2 
+  28.8   sent 0e 01 02 03 00 05 06 07
+  29.3   media -
+  29.3   mouse -
+  29.3   keys -
+  29.5   keys -
+  29.5   mouse -
+  29.6   media -
+  30.1   keys 19 1a 1b 1c 1d 1e 1f 00
+  30.2   mouse -
+  30.2   keys -
+  30.2   media -
+  30.8   keys 21 22 23 24 25 26 27 00
+  31.0   mouse -
+  31.0   keys -
+  31.0   media -
+  31.6   keys 29 2a 2b 2c 2d 2e 2f 00
+  31.7   keys -
+  31.7   mouse -
+  31.7   media -
+  32.3   keys 05 00 51 00 00 00 00 00
+  32.3   keys -
+  32.3   mouse -
+  32.3   media -
+  33.1   keys 05 00 52 00 00 00 00 00
+  33.1   mouse -
+  33.1   keys -
+  33.1   media -
+  34.0   media 04 00 00 00
+  34.3 round 3 
+  34.3   sent 0f 01 02 03 00 05 06 07
+  34.8   media -
+  34.8   mouse -
+  34.8   keys -
+  35.0   keys -
+  35.0   mouse -
+  35.0   media -
+  35.5   keys 19 1a 1b 1c 1d 1e 1f 00
+  35.7   keys -
+  35.7   mouse -
+  35.7   media -
+  36.2   keys 21 22 23 24 25 26 27 00
+  36.3   mouse -
+  36.3   keys -
+  36.3   media -
+  36.9   keys 29 2a 2b 2c 2d 2e 2f 00
+  37.0   keys -
+  37.0   mouse -
+  37.0   media -
+  37.6   keys 05 00 51 00 00 00 00 00
+  37.6   keys -
+  37.6   mouse -
+  37.6   media -
+  38.2   keys 05 00 52 00 00 00 00 00
+  38.2   keys -
+  38.2   mouse -
+  38.3   media -
+  39.0   media 04 00 00 00
+  39.3 round 4 
+  39.3   sent 10 01 02 03 00 05 06 07
+  39.8   media -
+  39.8   mouse -
+  39.8   keys -
+  40.3   keys -
+  40.3   mouse -
+  40.3   media -
+  40.8   keys 19 1a 1b 1c 1d 1e 1f 00
+  40.9   keys -
+  40.9   mouse -
+  40.9   media -
+  41.5   keys 21 22 23 24 25 26 27 00
+  41.6   keys -
+  41.6   mouse -
+  41.6   media -
+  42.1   keys 29 2a 2b 2c 2d 2e 2f 00
+  42.2   keys -
+  42.2   mouse -
+  42.3   media -
+  42.9   keys 05 00 51 00 00 00 00 00
+  42.9   keys -
+  42.9   mouse -
+  42.9   media -
+  43.6   keys 05 00 52 00 00 00 00 00
+  43.6   keys -
+  43.6   mouse -
+  43.6   media -
+  44.3   media 04 00 00 00
+  44.6 round 5 
+  44.6   sent 01 01 01 00 00 00 00 00
+  45.1   sent 02 01 01 00 00 00 00 00
+  45.6   sent 03 01 01 00 00 00 00 00
+  46.1   sent 04 01 01 00 00 00 00 00
+  46.6   media -
+  46.6   mouse -
+  46.6   keys -
+  46.6   media -
+  46.6   mouse -
+  46.6   keys -
+  46.6   media -
+  46.6   mouse -
+  46.6   keys -
+  46.7   keys -
+  46.7   mouse -
+  46.7   media -
+  47.3   keys -
+  47.3   mouse -
+  47.3   media -
+  47.9   keys 05 00 51 00 00 00 00 00
+  47.9   keys -
+  47.9   mouse -
+  47.9   media -
+  48.6   keys 05 00 52 00 00 00 00 00
+  48.6   keys -
+  48.6   mouse -
+  48.6   media -
+  49.4   media 04 00 00 00
+  49.7 round 6 
+  49.7   sent 01 01 01 01 00 68 00 00
+  50.2   sent 02 01 01 01 00 69 00 00
+  50.7   sent 03 01 01 01 00 6a 00 00
+  51.2   sent 04 01 01 01 00 6b 00 00
+  51.7   media -
+  51.7   mouse -
+  51.7   keys -
+  51.7   media -
+  51.7   mouse -
+  51.7   keys -
+  51.7   media -
+  51.7   mouse -
+  51.7   keys -
+  51.7   mouse -
+  51.7   keys -
+  51.7   media -
+  52.3   keys -
+  52.3   mouse -
+  52.3   media -
+  52.9   keys 05 00 51 00 00 00 00 00
+  52.9   keys -
+  53.0   mouse -
+  53.0   media -
+  53.7   keys 05 00 52 00 00 00 00 00
+  53.7   mouse -
+  53.7   keys -
+  53.8   media -
+  54.5   media 04 00 00 00
+  54.8 round 7 
+  54.8   sent 01 02 01 00 00 00 00 00
+  55.3   sent 02 02 02 00 00 00 00 00
+  55.8   sent 03 02 03 00 00 00 00 00
+  56.3   sent 04 02 04 00 00 00 00 00
+  56.8   media -
+  56.8   mouse -
+  56.8   keys -
+  56.8   media -
+  56.8   mouse -
+  56.8   keys -
+  56.8   media -
+  56.8   mouse -
+  56.8   keys -
+  56.9   keys -
+  56.9   mouse -
+  57.0   media -
+  57.6   keys -
+  57.6   mouse -
+  57.6   media -
+  58.2   keys 05 00 51 00 00 00 00 00
+  58.2   keys -
+  58.2   mouse -
+  58.2   media -
+  58.8   keys 05 00 52 00 00 00 00 00
+  58.8   mouse -
+  58.8   keys -
+  58.8   media -
+  59.7   media 04 00 00 00
+  60.0 round 8 
+  60.0   sent 01 02 05 00 00 00 00 00
+  60.5   sent 02 02 06 00 00 00 00 00
+  61.0   sent 03 02 07 00 00 00 00 00
+  61.5   sent 04 02 08 00 00 00 00 00
+  62.0   media -
+  62.0   mouse -
+  62.0   keys -
+  62.0   media -
+  62.0   mouse -
+  62.0   keys -
+  62.0   media -
+  62.0   mouse -
+  62.0   keys -
+  62.1   mouse -
+  62.1   keys -
+  62.1   media -
+  62.6   keys -
+  62.6   mouse -
+  62.6   media -
+  63.2   keys 05 00 51 00 00 00 00 00
+  63.3   keys -
+  63.3   mouse -
+  63.3   media -
+  64.0   keys 05 00 52 00 00 00 00 00
+  64.0   keys -
+  64.0   mouse -
+  64.0   media -
+  64.8   media 04 00 00 00
+  65.1 round 9 
+  65.1   sent 01 02 01 10 20 04 08 40
+  65.6   sent 02 02 02 10 20 04 08 40
+  66.1   sent 03 02 03 10 20 04 08 40
+  66.6   sent 04 02 04 10 20 04 08 40
+  67.1   media -
+  67.1   mouse -
+  67.1   keys -
+  67.1   media -
+  67.1   mouse -
+  67.1   keys -
+  67.1   media -
+  67.1   mouse -
+  67.1   keys -
+  67.1   mouse -
+  67.1   keys -
+  67.1   media -
+  67.7   mouse -
+  67.7   keys -
+  67.7   media -
+  68.2   keys 05 00 51 00 00 00 00 00
+  68.2   keys -
+  68.2   mouse -
+  68.2   media -
+  69.0   keys 05 00 52 00 00 00 00 00
+  69.0   mouse -
+  69.0   keys -
+  69.0   media -
+  69.7   media 04 00 00 00
+  70.0 round 10 
+  70.0   sent 01 02 05 10 20 04 08 40
+  70.5   sent 02 02 06 10 20 04 08 40
+  71.0   sent 03 02 07 10 20 04 08 40
+  71.5   sent 04 02 08 10 20 04 08 40
+  72.0   media -
+  72.0   mouse -
+  72.0   keys -
+  72.0   media -
+  72.0   mouse -
+  72.0   keys -
+  72.0   media -
+  72.0   mouse -
+  72.0   keys -
+  72.0   media -
+  72.0   mouse -
+  72.0   keys -
+  72.6   keys -
+  72.6   mouse -
+  72.6   media -
+  73.2   keys 05 00 51 00 00 00 00 00
+  73.2   keys -
+  73.2   mouse -
+  73.2   media -
+  73.9   keys 05 00 52 00 00 00 00 00
+  73.9   keys -
+  73.9   mouse -
+  73.9   media -
+  74.7   media 04 00 00 00
+  75.0 round 11 
+  75.0   sent 0d 01 02 10 20 00 00 00
+  75.5   sent 0e 02 02 10 20 00 00 00
+  76.0   sent 0f 03 02 10 20 00 00 00
+  76.5   media -
+  76.5   mouse -
+  76.5   keys -
+  76.5   media -
+  76.5   mouse -
+  76.5   keys -
+  76.5   media -
+  76.5   mouse -
+  76.5   keys -
+  77.2   keys -
+  77.2   mouse -
+  77.2   media -
+  77.8   keys -
+  77.8   mouse -
+  77.8   media -
+  78.3   keys 05 00 51 00 00 00 00 00
+  78.3   mouse -
+  78.3   keys -
+  78.3   media -
+  79.1   keys 05 00 52 00 00 00 00 00
+  79.1   mouse -
+  79.1   keys -
+  79.1   media -
+  79.8   media 04 00 00 00
+  80.1 round 12 
+  80.1   sent 05 01 02 10 20 00 00 00
+  80.6   sent 06 02 02 10 20 00 00 00
+  81.1   sent 07 03 02 10 20 00 00 00
+  81.6   sent 08 04 02 10 20 00 00 00
+  82.1   media -
+  82.1   mouse -
+  82.1   keys -
+  82.1   media -
+  82.1   mouse -
+  82.1   keys -
+  82.1   media -
+  82.1   mouse -
+  82.1   keys -
+  82.1   media -
+  82.1   mouse -
+  82.1   keys -
+  82.5   keys -
+  82.5   mouse -
+  82.5   media -
+  83.2   keys 05 00 51 00 00 00 00 00
+  83.2   mouse -
+  83.2   keys -
+  83.2   media -
+  83.9   keys 05 00 52 00 00 00 00 00
+  83.9   mouse -
+  83.9   keys -
+  83.9   media -
+  84.5   media 04 00 00 00
+  84.5 done after round 12
