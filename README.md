@@ -10,6 +10,8 @@ It keeps the maker's firmware and stores the keys in the pad, so they work on ev
 ![The app](docs/app.png)
 
 - Each of the four buttons: a key with modifiers, a media key, a mouse button or scrolling
+- **Rotate** is for a pad that stands with the knob on top: every key keeps its place as you see it, so Previous and Next are
+  still the two upper ones
 - The knob stays as it came; no way to change it over USB is known
 - A press on the pad lights up in the app
 - The pad cannot say what is stored in it, so the app keeps its own note of that; `backup/` has the keys it came with

@@ -7,18 +7,21 @@ mod frame;
 mod style;
 
 use codes::{Action, BUTTONS, NOTHING, SLOTS};
-use device::{Event, Keys, Problem};
+use device::{Event, Keys, Problem, Setup};
 use eframe::egui::{self, Align2, Color32, CursorIcon, Id, Rect, RichText, Sense, Stroke, StrokeKind, Ui, Vec2, pos2, vec2};
 use std::sync::mpsc::{Receiver, Sender};
 use style::{card, chip, ease, mix, palette, segmented, text};
 
 struct App {
     /// None once the window is closing.
-    orders: Option<Sender<Keys>>,
+    orders: Option<Sender<Setup>>,
     thread: Option<std::thread::JoinHandle<()>>,
     events: Receiver<Event>,
     problem: Option<Problem>,
+    /// As they are seen in the drawing, however the pad lies.
     keys: Keys,
+    /// The knob is on top instead of on the right.
+    upright: bool,
     slot: usize,
     kind: usize,
     saving: bool,
@@ -76,11 +79,15 @@ impl App {
             let (o, events, thread) = device::start(move || wake.request_repaint());
             (o, events, Some(thread))
         };
-        let keys = if demo.is_some() { codes::original() } else { device::known() };
-        let mut app = App { orders: Some(orders), thread, events, problem: Some(Problem::Missing), kind: kind_of(&keys[0]), keys, slot: 0, saving: false, failed: false, pressed: [-9.0; 7], angle: 0.0 };
+        let (pad, upright) = if demo.is_some() { (codes::original(), false) } else { device::known() };
+        let keys = codes::seen(&pad, upright);
+        let mut app = App { orders: Some(orders), thread, events, problem: Some(Problem::Missing), kind: kind_of(&keys[0]), keys, upright, slot: 0, saving: false, failed: false, pressed: [-9.0; 7], angle: 0.0 };
         if let Some(d) = demo {
             app.problem = (d == "missing").then_some(Problem::Missing);
-            app.keys[0] = Action::Key(3, 6);
+            app.upright = d == "upright";
+            if !app.upright {
+                app.keys[0] = Action::Key(3, 6);
+            }
             if d == "media" {
                 app.choose(5);
             }
@@ -105,7 +112,7 @@ impl App {
         }
         (self.saving, self.failed) = (true, false);
         if let Some(o) = &self.orders {
-            let _ = o.send(self.keys.clone());
+            let _ = o.send((codes::stored(&self.keys, self.upright), self.upright));
         }
     }
 
@@ -116,7 +123,8 @@ impl App {
                 Event::Gone(p) => self.problem = Some(p),
                 Event::Saved => self.saving = false,
                 Event::NotSaved => (self.saving, self.failed) = (false, true),
-                Event::Pressed(i) => {
+                Event::Pressed(button) => {
+                    let i = (0..SLOTS.len()).find(|s| codes::button_at(*s, self.upright) == button).unwrap_or(button);
                     self.pressed[i] = now;
                     self.angle += match i {
                         4 => -0.3,
@@ -134,11 +142,16 @@ impl App {
         const GAP: f32 = 10.0;
         let p = palette(ui);
         let now = ui.input(|i| i.time);
-        let (space, _) = ui.allocate_exact_size(vec2(ui.available_width(), 2.0 * KEY + 3.0 * GAP + 16.0), Sense::hover());
-        let body = Rect::from_center_size(space.center(), vec2(2.0 * KEY + 200.0 + 4.0 * GAP, 2.0 * KEY + 3.0 * GAP + 8.0));
+        // from lying (0) to standing (1)
+        let turn = ease(ui.ctx(), Id::unique("upright"), self.upright, 0.3);
+        let (lying, standing) = (vec2(2.0 * KEY + 200.0 + 4.0 * GAP, 2.0 * KEY + 3.0 * GAP + 8.0), vec2(2.0 * KEY + 3.0 * GAP + 8.0, 2.0 * KEY + 176.0 + 4.0 * GAP));
+        let size = lying + (standing - lying) * turn;
+        let (space, _) = ui.allocate_exact_size(vec2(ui.available_width(), size.y + 8.0), Sense::hover());
+        let body = Rect::from_center_size(space.center(), size);
         ui.painter().rect(body, 26, p.card, Stroke::new(1.0, p.line), StrokeKind::Inside);
-        let at = body.min + vec2(GAP + 4.0, GAP + 4.0);
-        let knob = pos2(body.right() - GAP - 100.0, body.center().y - 34.0);
+        let at = body.min + vec2(GAP + 4.0, GAP + 4.0 + (168.0 + GAP) * turn);
+        let knob = pos2(body.right() - GAP - 100.0, body.center().y - 34.0).lerp(pos2(body.center().x, body.top() + 56.0), turn);
+        let below = 88.0 - 6.0 * turn;
         let angle = ui.ctx().animate_value_with_time(Id::unique("angle"), self.angle, 0.12);
         let mut chosen = None;
         for i in 0..SLOTS.len() {
@@ -147,8 +160,8 @@ impl App {
             } else {
                 match i {
                     5 => Rect::from_center_size(knob, Vec2::splat(76.0)),
-                    4 => Rect::from_center_size(knob + vec2(-51.0, 88.0), vec2(96.0, 60.0)),
-                    _ => Rect::from_center_size(knob + vec2(51.0, 88.0), vec2(96.0, 60.0)),
+                    4 => Rect::from_center_size(knob + vec2(-51.0, below), vec2(96.0, 60.0)),
+                    _ => Rect::from_center_size(knob + vec2(51.0, below), vec2(96.0, 60.0)),
                 }
             };
             let r = ui.interact(rect, Id::unique(("slot", i)), Sense::click()).on_hover_cursor(CursorIcon::PointingHand);
@@ -181,6 +194,16 @@ impl App {
         }
         if let Some(i) = chosen {
             self.choose(i);
+        }
+        // Every key stays where it is seen, so turning stores them in other buttons.
+        if !cfg!(windows) {
+            // beside the drawing, without moving what comes below
+            let place = Rect::from_min_size(space.min + vec2(0.0, 4.0), vec2(74.0, 32.0));
+            let b = ui.new_child(egui::UiBuilder::new().max_rect(place)).add_sized(place.size(), egui::Button::new("Rotate"));
+            if b.on_hover_text(if self.upright { "Lay it down, with the knob on the right" } else { "Stand it up, with the knob on top" }).clicked() {
+                self.upright = !self.upright;
+                self.send();
+            }
         }
     }
 

@@ -5,6 +5,28 @@ pub const SLOTS: [&str; 7] = ["Top left", "Top right", "Bottom left", "Bottom ri
 /// The pad numbers its buttons 1 to 4. How to reach the knob over USB is not known, so that stays as it is.
 pub const BUTTONS: usize = 4;
 
+/// Which button is where when the pad stands with the knob on top, a quarter turn to the left.
+const UPRIGHT: [usize; BUTTONS] = [1, 3, 0, 2];
+
+/// The pad's own number for a place in the drawing.
+pub fn button_at(slot: usize, upright: bool) -> usize {
+    if upright && slot < BUTTONS { UPRIGHT[slot] } else { slot }
+}
+
+/// From the pad's order to that of the drawing.
+pub fn seen(pad: &[Action; 7], upright: bool) -> [Action; 7] {
+    std::array::from_fn(|slot| pad[button_at(slot, upright)].clone())
+}
+
+/// And back.
+pub fn stored(seen: &[Action; 7], upright: bool) -> [Action; 7] {
+    let mut pad = seen.clone();
+    for (slot, a) in seen.iter().enumerate() {
+        pad[button_at(slot, upright)] = a.clone();
+    }
+    pad
+}
+
 #[derive(Clone, PartialEq, Debug)]
 pub enum Action {
     /// Modifiers and key. A key of 0 is only the modifiers.
@@ -116,12 +138,14 @@ impl Action {
     }
 }
 
-pub fn write_all(a: &[Action; 7]) -> String {
-    a.iter().map(|a| a.write() + "\n").collect()
+pub fn write_all(a: &[Action; 7], upright: bool) -> String {
+    let keys: String = a.iter().map(|a| a.write() + "\n").collect();
+    keys + if upright { "upright\n" } else { "" }
 }
 
-pub fn read_all(text: &str) -> Option<[Action; 7]> {
-    text.lines().map(Action::read).collect::<Option<Vec<_>>>()?.try_into().ok()
+pub fn read_all(text: &str) -> Option<([Action; 7], bool)> {
+    let (keys, upright) = text.strip_suffix("upright\n").map_or((text, false), |t| (t, true));
+    Some((keys.lines().map(Action::read).collect::<Option<Vec<_>>>()?.try_into().ok()?, upright))
 }
 
 #[cfg(test)]
@@ -142,9 +166,22 @@ mod tests {
     fn kept_and_read_again() {
         let mut a = original();
         (a[0], a[1], a[2], a[3]) = (NOTHING, Action::Click(4), Action::Scroll(-1), Action::Key(1, 6));
-        assert_eq!(read_all(&write_all(&a)), Some(a.clone()));
+        for upright in [false, true] {
+            assert_eq!(read_all(&write_all(&a, upright)), Some((a.clone(), upright)));
+        }
         assert!(read_all("key 1").is_none() && read_all("").is_none());
         assert_eq!((a[0].label(), a[3].label()), ("Nothing".into(), "Ctrl+C".into()));
+    }
+
+    #[test]
+    fn standing_up_keeps_the_places() {
+        // Lying, the knob is on the right: 1 2 (o) over 3 4. Standing, 2 4 are next to it and 1 3 at the bottom.
+        assert_eq!([0, 1, 2, 3].map(|s| button_at(s, true)), [1, 3, 0, 2]);
+        let a = original();
+        let pad = stored(&a, true);
+        assert_eq!((&pad[1], &pad[3], &pad[0], &pad[2]), (&a[0], &a[1], &a[2], &a[3]));
+        assert_eq!(pad[4..], a[4..]);
+        assert_eq!((seen(&pad, true), stored(&a, false)), (a.clone(), a));
     }
 
     #[test]

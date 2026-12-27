@@ -14,6 +14,8 @@ const SETUP: i32 = 1; // the interface that takes settings
 const SETTLE: Duration = Duration::from_millis(600);
 
 pub type Keys = [Action; 7];
+/// The keys in the pad's own order, and whether it stands with the knob on top.
+pub type Setup = (Keys, bool);
 
 pub enum Event {
     Connected,
@@ -35,28 +37,28 @@ fn file() -> Option<PathBuf> {
     Some(folder.join("ch552-macropad/keys.txt"))
 }
 
-pub fn known() -> Keys {
-    file().and_then(|f| std::fs::read_to_string(f).ok()).and_then(|t| codes::read_all(&t)).unwrap_or_else(codes::original)
+pub fn known() -> Setup {
+    file().and_then(|f| std::fs::read_to_string(f).ok()).and_then(|t| codes::read_all(&t)).unwrap_or_else(|| (codes::original(), false))
 }
 
-fn remember(keys: &Keys) -> std::io::Result<()> {
+fn remember((keys, upright): &Setup) -> std::io::Result<()> {
     let f = file().ok_or(std::io::ErrorKind::NotFound)?;
     std::fs::create_dir_all(f.parent().unwrap())?;
-    std::fs::write(f.with_extension("new"), codes::write_all(keys))?;
+    std::fs::write(f.with_extension("new"), codes::write_all(keys, *upright))?;
     std::fs::rename(f.with_extension("new"), f)
 }
 
-pub fn start(wake: impl Fn() + Send + 'static) -> (Sender<Keys>, Receiver<Event>, JoinHandle<()>) {
+pub fn start(wake: impl Fn() + Send + 'static) -> (Sender<Setup>, Receiver<Event>, JoinHandle<()>) {
     let (order_tx, order_rx) = channel();
     let (event_tx, event_rx) = channel();
     let thread = std::thread::spawn(move || run(order_rx, event_tx, wake));
     (order_tx, event_rx, thread)
 }
 
-fn run(orders: Receiver<Keys>, events: Sender<Event>, wake: impl Fn()) {
+fn run(orders: Receiver<Setup>, events: Sender<Event>, wake: impl Fn()) {
     let Ok(mut api) = HidApi::new() else { return };
     let mut stored = known();
-    let mut wanted: Option<(Keys, Instant)> = None;
+    let mut wanted: Option<(Setup, Instant)> = None;
     let mut last = None;
     let say = |e| {
         let alive = events.send(e).is_ok();
@@ -119,7 +121,7 @@ fn store(dev: &HidDevice, button: usize, a: &Action) -> Result<(), hidapi::HidEr
 }
 
 /// Until the pad goes away (false) or the window is closed (true).
-fn serve(ports: &Ports, orders: &Receiver<Keys>, say: &impl Fn(Event) -> bool, stored: &mut Keys, wanted: &mut Option<(Keys, Instant)>) -> bool {
+fn serve(ports: &Ports, orders: &Receiver<Setup>, say: &impl Fn(Event) -> bool, stored: &mut Setup, wanted: &mut Option<(Setup, Instant)>) -> bool {
     let setup = &ports.iter().find(|p| p.0 == SETUP).unwrap().1;
     loop {
         let mut closing = false;
@@ -128,19 +130,20 @@ fn serve(ports: &Ports, orders: &Receiver<Keys>, say: &impl Fn(Event) -> bool, s
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => closing = true,
         }
-        if let Some((keys, _)) = wanted.as_ref().filter(|w| closing || Instant::now() >= w.1).cloned() {
+        if let Some(((keys, upright), _)) = wanted.as_ref().filter(|w| closing || Instant::now() >= w.1).cloned() {
             // the first message after plugging in can get lost; there is no button 0
-            if *stored != keys && send(setup, &[0; 8], 600).is_err() {
+            if stored.0 != keys && send(setup, &[0; 8], 600).is_err() {
                 return closing;
             }
             for i in 0..codes::BUTTONS {
-                if keys[i] != stored[i] {
+                if keys[i] != stored.0[i] {
                     if store(setup, i, &keys[i]).is_err() {
                         return closing; // what is missing follows once it is back
                     }
-                    stored[i] = keys[i].clone();
+                    stored.0[i] = keys[i].clone();
                 }
             }
+            stored.1 = upright;
             *wanted = None;
             say(if remember(stored).is_ok() { Event::Saved } else { Event::NotSaved });
         }
@@ -153,7 +156,7 @@ fn serve(ports: &Ports, orders: &Receiver<Keys>, say: &impl Fn(Event) -> bool, s
                 match dev.read_timeout(&mut buf, 0) {
                     Ok(0) => break,
                     Ok(n) => {
-                        if let Some(i) = stored.iter().position(|a| a.sends(*interface, &buf[..n])) {
+                        if let Some(i) = stored.0.iter().position(|a| a.sends(*interface, &buf[..n])) {
                             say(Event::Pressed(i));
                         }
                     }
