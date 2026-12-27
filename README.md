@@ -36,8 +36,6 @@ again. Change the keys on Linux; they are stored in the pad and work everywhere.
 
 ## How this pad stores keys
 
-![The board](docs/board.jpg)
-
 This pad does not speak the format of
 [ch57x-keyboard-tool](https://github.com/kriomant/ch57x-keyboard-tool) that others with the same USB number do.
 Messages go to interface 1, eight bytes each, without a report number. A setting takes two of them, 20 ms apart:
