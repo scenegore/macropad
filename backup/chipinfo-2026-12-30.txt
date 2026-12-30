@@ -1,0 +1,10 @@
+Recorded 2026-12-30, from the WCH bootloader just before flashing custom firmware.
+Chip: CH552 [0x5211] (Code Flash 14KiB, Data EEPROM 128B)
+Chip UID: 43-DE-A3-4C-FF-FF-FF-FF
+BTVER (bootloader): 02.40
+Config registers (raw): fffffffffdffffffff52ffff0002040043dea34cffffffff
+  WPROTECT  0xFFFFFFFD : NO_KEY_SERIAL_DOWNLOAD=Enable, DOWNLOAD_CFG=P1.5
+  GLOBAL_CFG 0xFFFF52FF: CODE_PROTECT=off, NO_BOOT_LOAD=1(boot from 0xf400),
+                         EN_LONG_RESET=short, XT_OSC_STRONG=enhanced,
+                         EN_P5.7_RESET=forbid, EN_P0_PULLUP=forbid
+NOTE: stock code flash was NOT backed up (WCH ISP has no code-flash read).
